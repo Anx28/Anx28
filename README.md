@@ -22,9 +22,11 @@ ServiceAccount** (RBAC только в целевом namespace) → Ingress + �
 **[k8s-homelab](https://github.com/Anx28/k8s-homelab)**
 Кластер kubeadm + Calico на публичном узле: ingress-nginx в `hostNetwork`, cert-manager с
 автовыпуском и продлением TLS, динамические PVC, edge-слой Cloudflare, многосервисный stateful
-(n8n queue-mode: Postgres + Redis как StatefulSet, main + воркеры). Есть раздел «как я
-отлаживаю» - изоляция по слоям, а не догадки.
-`Kubernetes · kubeadm · Calico · ingress-nginx · cert-manager · Let's Encrypt`
+(n8n queue-mode: Postgres + Redis как StatefulSet, main + воркеры) и слой наблюдаемости -
+метрики, логи и оповещения одним конфигом, со сторожем снаружи кластера на случай смерти самого
+мониторинга. Есть раздел «как я отлаживаю» - изоляция по слоям, а не догадки, и разбор того,
+как мониторинг показывает порядок при живой аварии.
+`Kubernetes · kubeadm · Calico · ingress-nginx · cert-manager · Prometheus · Loki · Let's Encrypt`
 
 **[ansible-django-deploy](https://github.com/Anx28/ansible-django-deploy)**
 Плейбук, который провижинит Django + Gunicorn + Nginx + PostgreSQL на чистый Ubuntu одной
